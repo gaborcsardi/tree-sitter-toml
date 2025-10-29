@@ -27,19 +27,30 @@ str3 = "Name\tJos\u00E9\nLoc\tSF."
 (document
   (pair
     (bare_key)
-    (string))
+      (string
+        (basic_string
+          (basic_string_content))))
   (pair
     (bare_key)
     (string
-      (escape_sequence)
-      (escape_sequence)))
+      (basic_string
+        (basic_string_content)
+        (escape_sequence)
+        (basic_string_content)
+        (escape_sequence)
+        (basic_string_content))))
   (pair
     (bare_key)
     (string
-      (escape_sequence)
-      (escape_sequence)
-      (escape_sequence)
-      (escape_sequence))))
+      (basic_string
+        (basic_string_content)
+        (escape_sequence)
+        (basic_string_content)
+        (escape_sequence)
+        (escape_sequence)
+        (basic_string_content)
+        (escape_sequence)
+        (basic_string_content)))))
 
 =========================
 Strings: multi-line basic
@@ -60,14 +71,24 @@ str2 = """\
 (document
   (pair
     (bare_key)
-    (string))
+      (string
+        (multiline_basic_string
+          (multiline_basic_string_content)
+          (multiline_basic_string_content)
+          (multiline_basic_string_end))))
   (pair
     (bare_key)
     (string
-      (escape_sequence)
-      (escape_sequence)
-      (escape_sequence)
-      (escape_sequence))))
+      (multiline_basic_string
+        (escape_sequence)
+        (multiline_basic_string_content)
+        (escape_sequence)
+        (multiline_basic_string_content)
+        (escape_sequence)
+        (multiline_basic_string_content)
+        (escape_sequence)
+        (multiline_basic_string_content)
+        (multiline_basic_string_end)))))
 
 ================
 Strings: literal
@@ -83,16 +104,24 @@ regex = '<\i\c*\s*>'
 (document
   (pair
     (bare_key)
-    (string))
+      (string
+        (literal_string
+          (literal_string_content))))
   (pair
     (bare_key)
-    (string))
+      (string
+        (literal_string
+          (literal_string_content))))
   (pair
     (bare_key)
-    (string))
+      (string
+        (literal_string
+          (literal_string_content))))
   (pair
     (bare_key)
-    (string)))
+      (string
+        (literal_string
+          (literal_string_content)))))
 
 ===========================
 Strings: multi-line literal
@@ -111,10 +140,21 @@ is preserved.
 (document
   (pair
     (bare_key)
-    (string))
+      (string
+        (multiline_literal_string
+          (multiline_literal_string_content)
+          (multiline_literal_string_content)
+          (multiline_literal_string_content)
+          (multiline_literal_string_end))))
   (pair
     (bare_key)
-    (string)))
+      (string
+        (multiline_literal_string
+          (multiline_literal_string_content)
+          (multiline_literal_string_content)
+          (multiline_literal_string_content)
+          (multiline_literal_string_content)
+          (multiline_literal_string_end)))))
 
 =================
 Numbers: integers
